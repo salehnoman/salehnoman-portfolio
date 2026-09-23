@@ -23,8 +23,11 @@ export async function saveContentFiles(
     // Dev fallback — write straight to the local content/ directory.
     const committed: string[] = [];
     for (const f of files) {
+      // `name` may be locale-prefixed ("ru/about" → content/ru/about.json).
       const rel = `content/${f.name}.json`;
-      await fs.writeFile(path.join(process.cwd(), rel), JSON.stringify(f.json, null, 2) + "\n", "utf8");
+      const abs = path.join(process.cwd(), rel);
+      await fs.mkdir(path.dirname(abs), { recursive: true });
+      await fs.writeFile(abs, JSON.stringify(f.json, null, 2) + "\n", "utf8");
       committed.push(rel);
     }
     return { mode: "local", committed };

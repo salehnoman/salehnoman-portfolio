@@ -1,8 +1,11 @@
-import { testimonialsContent as t, liveTestimonials } from "@/data/testimonials";
+import { getContent } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
 import Section from "./Section";
 import Icon from "./Icon";
 
-export default function Testimonials() {
+export default function Testimonials({ locale }: { locale: Locale }) {
+  const { testimonials: t, liveTestimonials } = getContent(locale);
+
   // Hidden on the live site until real (non-placeholder) reviews are added.
   if (liveTestimonials.length === 0) return null;
 

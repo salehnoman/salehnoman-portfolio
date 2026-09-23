@@ -8,6 +8,8 @@ TypeScript)** and **Tailwind CSS v4**, deployed on **Vercel**.
   Contact) with a sticky nav, light/dark mode, and subtle motion.
 - Dedicated case-study pages at `/projects/[slug]` with real UI screenshots,
   architecture diagrams, and problem / approach / results write-ups.
+- **Trilingual** — English (`/`), Russian (`/ru`) and Arabic (`/ar`, right-to-left),
+  switchable from the header, with per-language URLs and `hreflang` metadata.
 - SEO out of the box: metadata, Open Graph + Twitter cards, a generated OG image,
   JSON-LD `Person` + `CreativeWork` schema, `sitemap.xml`, `robots.txt`, and a
   full favicon set.
@@ -20,7 +22,8 @@ TypeScript)** and **Tailwind CSS v4**, deployed on **Vercel**.
 |-------------|--------|
 | Framework   | Next.js 16 (App Router, React 19, TypeScript) |
 | Styling     | Tailwind CSS v4 |
-| Fonts       | Inter (self-hosted via `@fontsource-variable/inter`) |
+| Fonts       | Inter + Cairo for Arabic (self-hosted via `@fontsource-variable/*`) |
+| Languages   | EN · RU · AR (RTL), custom lightweight i18n — no runtime dependency |
 | Icons       | Inline lucide-style SVGs (no runtime dependency) |
 | Images      | `next/image` (raster) + inline SVG diagrams |
 | Deploy      | Vercel (zero-config) |
@@ -61,6 +64,11 @@ directly** — it's committed to the repo and wired into that field. Clicking
 redeploy — so the live site updates in about a minute. Only someone with your
 admin password can edit; the page is `noindex`.
 
+Each section has **EN / RU / AR tabs** — pick a language and edit that
+translation. Anything you leave blank in a translation falls back to the English
+text on the live site, so adding a new project in English never breaks `/ru` or
+`/ar`; it just shows in English until you translate it.
+
 **Setup (once):** set these environment variables (see `.env.example`):
 
 | Variable | Where | Purpose |
@@ -82,23 +90,49 @@ admin password can edit; the page is `noindex`.
 
 ### Option 2 — edit the content files
 
-The content lives as JSON under [`content/`](content/) and is read through typed
-modules in [`data/`](data/):
+The content lives as JSON under [`content/`](content/) and is assembled per
+language by [`lib/content.ts`](lib/content.ts):
 
 | File | What it controls |
 |------|------------------|
-| `data/site.ts` | Name, role, tagline, email, links, résumé paths, headshot |
-| `data/about.ts` | About bio + highlight stat cards |
-| `data/skills.ts` | Proficiency bars, skill groups, languages |
-| `data/experience.ts` | Work-history timeline |
-| `data/education.ts` | Education, certifications, honors |
-| `data/projects.ts` | Project case studies + galleries |
-| `data/more-projects.ts` | The compact "More builds" strip |
+| `content/site.json` | Name, role, tagline, email, links, résumé paths, headshot |
+| `content/about.json` | About bio + highlight stat cards |
+| `content/skills.json` | Proficiency bars, skill groups, languages |
+| `content/experience.json` | Work-history timeline |
+| `content/education.json` | Education, certifications, honors |
+| `content/projects.json` | Project case studies + galleries |
+| `content/more-projects.json` | The compact "More builds" strip |
+| `content/services.json` | Services + the platform wall |
+| `content/testimonials.json` | Client reviews (placeholders stay hidden) |
 
 Project screenshots/diagrams live in [`assets/screenshots/<slug>/`](assets/screenshots)
 (the editable source) and are mirrored to `public/screenshots/<slug>/` (served by
 Next.js). After adding or changing images there, run `npm run gen:assets` to
 re-mirror them, or copy them into `public/screenshots/<slug>/` manually.
+
+---
+
+## Languages (EN · RU · AR)
+
+English is served at the root (`/`, `/projects/<slug>`) so existing links and
+search rankings are untouched. The other languages are prefixed: `/ru`, `/ar`,
+`/ru/projects/<slug>`, `/ar/projects/<slug>`. Arabic renders right-to-left.
+
+Three kinds of text, three places to edit:
+
+| What | Where | Notes |
+|------|-------|-------|
+| **Interface labels** (nav, buttons, form fields, section headings) | `content/i18n/{en,ru,ar}.json` | Same shape in each file. A missing key falls back to English. |
+| **Your content** (bio, jobs, services, skills, education) | `content/<file>.json` (English) + `content/{ru,ar}/<file>.json` | Translations are **partial overlays**: include only the fields you're translating — icons, colours, links and ordering come from the English file. Lists line up by position. |
+| **Project case studies** | `content/projects.json` + `content/{ru,ar}/projects.json` | Translations are **keyed by slug**, so reordering or inserting a case study can't desync them. |
+
+Both content kinds are editable from `/admin` via the EN / RU / AR tabs.
+
+Adding a fourth language means: add it to `locales` in
+[`lib/i18n.ts`](lib/i18n.ts), add `content/i18n/<code>.json`, add
+`content/<code>/*.json`, and register the imports in
+[`lib/content.ts`](lib/content.ts). Routing, the switcher, `hreflang`, the
+sitemap and the admin tabs all derive from that list.
 
 ### Add your headshot
 
@@ -166,9 +200,14 @@ Every push to `main` redeploys automatically; pull requests get preview URLs.
 
 ```
 app/                 # App Router: layout, homepage, /projects/[slug], sitemap, robots
-components/           # UI components (Header, Hero, Projects, Gallery, …)
-data/                # All editable content (typed)
-lib/                 # Small helpers (site URL)
+  [locale]/          #   the /ru and /ar variants of the same pages
+components/          # UI components (Header, Hero, Projects, Gallery, …)
+  pages/             #   shared page bodies, rendered once per language
+content/             # All editable content as JSON
+  i18n/              #   interface strings per language
+  ru/, ar/           #   translation overlays over the English content
+data/                # Content types + nav structure
+lib/                 # i18n, content merging, metadata, site URL
 public/              # Served assets: screenshots, resume PDFs, favicons, OG image, headshot
 assets/screenshots/  # Editable source for screenshots + generated diagrams
 scripts/             # gen:assets — diagrams, favicons, OG image, headshot

@@ -1,10 +1,12 @@
-import projectsData from "@/content/projects.json";
-
 /**
- * Project case studies. The live source is content/projects.json (editable via
- * the /admin panel). Gallery `file` values live under public/screenshots/<slug>/.
+ * Project case-study shape. The live source is content/projects.json (editable
+ * via the /admin panel), with translations in content/<locale>/projects.json
+ * keyed by slug. Read projects through `getContent(locale)` in lib/content.ts.
+ *
+ * Gallery `file` values live under public/screenshots/<slug>/.
  */
 export type GalleryItem = { file: string; alt: string; caption?: string };
+
 export type Project = {
   slug: string;
   title: string;
@@ -26,7 +28,3 @@ export type Project = {
   gallery: GalleryItem[];
   deepDive: string[];
 };
-
-export const projects: Project[] = projectsData.projects as unknown as Project[];
-export const projectsByOrder = [...projects].sort((a, b) => a.order - b.order);
-export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

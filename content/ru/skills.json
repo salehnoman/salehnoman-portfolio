@@ -1,0 +1,43 @@
+{
+  "topStrengths": [
+    { "label": "Python и данные (pandas, scikit-learn)" },
+    { "label": "Веб-скрейпинг (Playwright, Selenium)" },
+    { "label": "Разработка с AI (Claude / GPT SDK)" },
+    { "label": "ETL и инженерия данных" },
+    { "label": "Машинное обучение (CatBoost / XGBoost)" },
+    { "label": "Автоматизация (RTILA, n8n)" },
+    { "label": "Full-stack (Flask / FastAPI / React)" },
+    { "label": "SQL и базы данных" }
+  ],
+  "skillGroups": [
+    { "name": "Программирование" },
+    {
+      "name": "Данные и ML",
+      "items": ["pandas", "NumPy", "scikit-learn", "XGBoost", "CatBoost", "LightGBM", "SHAP", "Инженерия признаков", "Кросс-валидация", "F1 / precision / recall"]
+    },
+    {
+      "name": "AI и LLM",
+      "items": ["Разработка с AI (Claude и GPT SDK)", "Агентные инструменты", "Промпт-инжиниринг", "RAG-пайплайны"]
+    },
+    {
+      "name": "Скрейпинг и автоматизация",
+      "items": ["Playwright", "Selenium", "Scrapling", "BeautifulSoup", "RTILA Studio", "Обход антибот-защиты", "Пагинация", "n8n"]
+    },
+    { "name": "Веб и full-stack" },
+    {
+      "name": "Инженерия данных",
+      "items": ["ETL", "Нормализация", "Дедупликация", "Проверки качества", "Отслеживание актуальности", "Directus API", "Google Sheets API"]
+    },
+    { "name": "Базы данных" },
+    {
+      "name": "Инструменты и ИТ",
+      "items": ["Git", "pytest", "GitHub Actions CI/CD", "PyInstaller", "Jupyter", "Системное администрирование", "Деплой", "Документация"]
+    }
+  ],
+  "languages": [
+    { "name": "Арабский", "level": "Родной" },
+    { "name": "Английский", "level": "Свободный · C1" },
+    { "name": "Русский", "level": "Средний · B1" },
+    { "name": "Японский", "level": "Начальный · A1" }
+  ]
+}

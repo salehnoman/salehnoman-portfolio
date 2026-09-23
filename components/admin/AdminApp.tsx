@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import JsonEditor from "./JsonEditor";
+import { locales, localeMeta, defaultLocale, type Locale } from "@/lib/i18n";
+
 import siteJson from "@/content/site.json";
 import aboutJson from "@/content/about.json";
 import skillsJson from "@/content/skills.json";
@@ -12,18 +14,63 @@ import moreJson from "@/content/more-projects.json";
 import servicesJson from "@/content/services.json";
 import testimonialsJson from "@/content/testimonials.json";
 
+import siteRu from "@/content/ru/site.json";
+import aboutRu from "@/content/ru/about.json";
+import skillsRu from "@/content/ru/skills.json";
+import experienceRu from "@/content/ru/experience.json";
+import educationRu from "@/content/ru/education.json";
+import projectsRu from "@/content/ru/projects.json";
+import moreRu from "@/content/ru/more-projects.json";
+import servicesRu from "@/content/ru/services.json";
+import testimonialsRu from "@/content/ru/testimonials.json";
+
+import siteAr from "@/content/ar/site.json";
+import aboutAr from "@/content/ar/about.json";
+import skillsAr from "@/content/ar/skills.json";
+import experienceAr from "@/content/ar/experience.json";
+import educationAr from "@/content/ar/education.json";
+import projectsAr from "@/content/ar/projects.json";
+import moreAr from "@/content/ar/more-projects.json";
+import servicesAr from "@/content/ar/services.json";
+import testimonialsAr from "@/content/ar/testimonials.json";
+
 type Content = Record<string, unknown>;
-const SECTIONS: { id: string; label: string; seed: unknown }[] = [
-  { id: "site", label: "Site & Contact", seed: siteJson },
-  { id: "about", label: "About", seed: aboutJson },
-  { id: "services", label: "Services", seed: servicesJson },
-  { id: "skills", label: "Skills", seed: skillsJson },
-  { id: "experience", label: "Experience", seed: experienceJson },
-  { id: "projects", label: "Projects", seed: projectsJson },
-  { id: "more-projects", label: "More builds", seed: moreJson },
-  { id: "testimonials", label: "Reviews", seed: testimonialsJson },
-  { id: "education", label: "Education", seed: educationJson },
+
+const SECTIONS: { id: string; label: string }[] = [
+  { id: "site", label: "Site & Contact" },
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "more-projects", label: "More builds" },
+  { id: "testimonials", label: "Reviews" },
+  { id: "education", label: "Education" },
 ];
+
+/** Seeds per locale. Non-English entries are partial overlays — any field left
+    out falls back to the English text on the live site. */
+const SEEDS: Record<Locale, Record<string, unknown>> = {
+  en: {
+    site: siteJson, about: aboutJson, services: servicesJson, skills: skillsJson,
+    experience: experienceJson, projects: projectsJson, "more-projects": moreJson,
+    testimonials: testimonialsJson, education: educationJson,
+  },
+  ru: {
+    site: siteRu, about: aboutRu, services: servicesRu, skills: skillsRu,
+    experience: experienceRu, projects: projectsRu, "more-projects": moreRu,
+    testimonials: testimonialsRu, education: educationRu,
+  },
+  ar: {
+    site: siteAr, about: aboutAr, services: servicesAr, skills: skillsAr,
+    experience: experienceAr, projects: projectsAr, "more-projects": moreAr,
+    testimonials: testimonialsAr, education: educationAr,
+  },
+};
+
+/** Content file key — English at the root, translations under their locale. */
+const fileKey = (locale: Locale, section: string) =>
+  locale === defaultLocale ? section : `${locale}/${section}`;
 
 type Status = "loading" | "unconfigured" | "login" | "ready";
 
@@ -35,12 +82,15 @@ export default function AdminApp() {
 
   const initial = useMemo<Content>(() => {
     const c: Content = {};
-    for (const s of SECTIONS) c[s.id] = structuredClone(s.seed);
+    for (const locale of locales) {
+      for (const s of SECTIONS) c[fileKey(locale, s.id)] = structuredClone(SEEDS[locale][s.id]);
+    }
     return c;
   }, []);
   const [content, setContent] = useState<Content>(initial);
   const [dirty, setDirty] = useState<Set<string>>(new Set());
   const [active, setActive] = useState(SECTIONS[0].id);
+  const [locale, setLocale] = useState<Locale>(defaultLocale);
   const [toast, setToast] = useState<{ kind: "ok" | "err"; msg: string } | null>(null);
 
   useEffect(() => {
@@ -169,6 +219,8 @@ export default function AdminApp() {
   }
 
   const activeSection = SECTIONS.find((s) => s.id === active)!;
+  const activeKey = fileKey(locale, active);
+  const isTranslation = locale !== defaultLocale;
 
   return (
     <div className="min-h-screen bg-[var(--page)]">
@@ -222,18 +274,44 @@ export default function AdminApp() {
               }`}
             >
               {s.label}
-              {dirty.has(s.id) && <span className="ml-2 size-1.5 rounded-full bg-[var(--accent)]" aria-label="unsaved" />}
+              {locales.some((l) => dirty.has(fileKey(l, s.id))) && (
+                <span className="ml-2 size-1.5 rounded-full bg-[var(--accent)]" aria-label="unsaved" />
+              )}
             </button>
           ))}
         </nav>
 
         {/* editor */}
         <main className="min-w-0 flex-1">
-          <div className="mb-4">
-            <h2 className="text-lg font-bold text-[var(--navy)]">{activeSection.label}</h2>
-            <p className="text-xs text-[var(--muted)]">Edit the fields below. Changes are saved when you click “Save changes”.</p>
+          <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold text-[var(--navy)]">{activeSection.label}</h2>
+              <p className="text-xs text-[var(--muted)]">
+                {isTranslation
+                  ? `${localeMeta[locale].label} translation — anything you leave out falls back to the English text.`
+                  : "Edit the fields below. Changes are saved when you click “Save changes”."}
+              </p>
+            </div>
+            <div className="flex shrink-0 gap-1 rounded-full border border-[var(--hairline)] bg-[var(--card)] p-1" role="tablist" aria-label="Language">
+              {locales.map((l) => (
+                <button
+                  key={l}
+                  role="tab"
+                  aria-selected={locale === l}
+                  onClick={() => setLocale(l)}
+                  className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                    locale === l ? "bg-[var(--accent)] text-white" : "text-[var(--muted)] hover:text-[var(--accent-strong)]"
+                  }`}
+                >
+                  {localeMeta[l].short}
+                  {dirty.has(fileKey(l, active)) && <span className="ms-1.5 inline-block size-1.5 rounded-full bg-current align-middle" aria-label="unsaved" />}
+                </button>
+              ))}
+            </div>
           </div>
-          <JsonEditor value={content[active]} onChange={(v) => updateSection(active, v)} />
+          <div dir={localeMeta[locale].dir}>
+            <JsonEditor key={activeKey} value={content[activeKey]} onChange={(v) => updateSection(activeKey, v)} />
+          </div>
         </main>
       </div>
     </div>

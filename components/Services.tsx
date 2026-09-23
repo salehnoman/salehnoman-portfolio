@@ -1,8 +1,13 @@
-import { servicesContent as s } from "@/data/services";
+import { getContent } from "@/lib/content";
+import { getDict } from "@/lib/dictionary";
+import type { Locale } from "@/lib/i18n";
 import Section from "./Section";
 import Icon from "./Icon";
 
-export default function Services() {
+export default function Services({ locale }: { locale: Locale }) {
+  const { services: s } = getContent(locale);
+  const t = getDict(locale);
+
   return (
     <Section id="services" eyebrow={s.eyebrow} title={s.title} icon="workflow" intro={s.intro} tint>
       {/* offerings */}
@@ -48,9 +53,7 @@ export default function Services() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-xs text-[var(--muted)]">
-          Platform names and colours are shown for reference only — all trademarks belong to their respective owners.
-        </p>
+        <p className="mt-4 text-xs text-[var(--muted)]">{t.services.trademarkNote}</p>
       </div>
     </Section>
   );

@@ -1,0 +1,153 @@
+{
+  "skipToContent": "Skip to content",
+  "nav": {
+    "about": "About",
+    "services": "Services",
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "reviews": "Reviews",
+    "contact": "Contact"
+  },
+  "header": {
+    "home": "home",
+    "resume": "Résumé",
+    "resumeShort": "CV",
+    "downloadResume": "Download Résumé",
+    "toggleTheme": "Toggle dark mode",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primaryNav": "Primary",
+    "mobileNav": "Mobile",
+    "language": "Language",
+    "chooseLanguage": "Choose a language"
+  },
+  "hero": {
+    "badge": "Open to Data Science, ML & Automation roles — Moscow & remote",
+    "viewProjects": "View Projects",
+    "downloadResume": "Download Résumé",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "headshotAlt": "headshot",
+    "stats": [
+      { "value": "5.0/5.0", "label": "GPA · Red Diploma" },
+      { "value": "100%", "label": "Fortune-500 ATS detection" },
+      { "value": "8+", "label": "Shipped projects" }
+    ],
+    "aiNote": "Builds production tools fast with AI coding assistants (Claude / GPT SDKs)"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Turning messy web data into models and products"
+  },
+  "services": {
+    "trademarkNote": "Platform names and colours are shown for reference only — all trademarks belong to their respective owners."
+  },
+  "skills": {
+    "eyebrow": "Skills",
+    "title": "A full-stack data toolkit — from scraper to model to UI",
+    "topStrengths": "Top strengths",
+    "toolbox": "Toolbox",
+    "languages": "Languages"
+  },
+  "experience": {
+    "eyebrow": "Experience",
+    "title": "Six years across data, automation and IT",
+    "current": "Current"
+  },
+  "projects": {
+    "eyebrow": "Projects",
+    "title": "Selected work — shipped end-to-end",
+    "intro": "Machine learning, resilient web scraping, ETL, automation and full-stack apps — including commercial, licensed products. Click any card for the full case study.",
+    "moreBuilds": "More builds",
+    "featured": "Featured",
+    "viewCaseStudy": "View case study",
+    "moreTech": "+{n} more",
+    "onGithub": "{title} on GitHub",
+    "previewAlt": "preview"
+  },
+  "education": {
+    "eyebrow": "Education & Certifications",
+    "title": "Formal training in data science, IT and languages",
+    "education": "Education",
+    "honors": "Honors",
+    "certifications": "Certifications"
+  },
+  "contact": {
+    "eyebrow": "Work with me",
+    "title": "Start a project or book a consultation",
+    "intro": "Tell me a little about your project — scraping, lead generation, automation, or data/ML — and I'll reply with next steps and a quick plan.",
+    "methodEmail": "Email",
+    "methodTelegram": "Telegram",
+    "methodLinkedin": "LinkedIn",
+    "methodLocation": "Location",
+    "bookCall": "Book a call",
+    "requestConsultation": "Request a consultation",
+    "telegram": "Telegram",
+    "formTitle": "Tell me about your project",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Email",
+    "emailPlaceholder": "you@company.com",
+    "when": "Preferred date & time",
+    "optional": "(optional)",
+    "budget": "Budget / timeline",
+    "budgetPlaceholder": "e.g. $500–1k · within 2 weeks",
+    "details": "Project details",
+    "detailsPlaceholder": "What do you need scraped / automated? Which sites, how much data, and what's the goal?",
+    "submit": "Request consultation",
+    "sending": "Sending…",
+    "sendFailed": "Couldn't send automatically — use Email or Telegram below.",
+    "networkIssue": "Network issue — use Email or Telegram below.",
+    "sentTitle": "Thanks, {name}! Your request is on its way.",
+    "manualTitle": "Almost there, {name} — send your request:",
+    "sentNote": "I'll reply by email with next steps and a proposed time. You can also reach me directly below.",
+    "manualNote": "Pick a channel — your details are ready to go and will reach me either way.",
+    "telegramNote": "Telegram opens the chat and copies your details — just paste and send.",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "sendAnother": "Send another",
+    "requestSubject": "Consultation request",
+    "requestHeading": "New consultation request",
+    "fieldName": "Name",
+    "fieldEmail": "Email",
+    "fieldWhen": "Preferred time",
+    "fieldBudget": "Budget / timeline",
+    "fieldDetails": "Project details:"
+  },
+  "footer": {
+    "nav": "Footer",
+    "resumeEn": "Résumé (EN)",
+    "resumeRu": "Résumé (RU)",
+    "rights": "All rights reserved."
+  },
+  "project": {
+    "allProjects": "All projects",
+    "featured": "Featured",
+    "liveDemo": "Live demo",
+    "viewSource": "View source",
+    "privateRepo": "Private repository",
+    "techStack": "Tech stack",
+    "problem": "Problem",
+    "approach": "Approach",
+    "results": "Results",
+    "notableEngineering": "Notable engineering",
+    "screenshots": "Screenshots & diagrams",
+    "privateNote": "Real UI captures and figures — source is private and client brands are not shown.",
+    "publicNote": "Figures and outputs from the project.",
+    "deepDive": "Deep dive",
+    "moreProjects": "More projects",
+    "previous": "Previous",
+    "next": "Next",
+    "enlarge": "Enlarge",
+    "closePreview": "Close preview",
+    "imagePreview": "Image preview"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has moved.",
+    "backHome": "Back home",
+    "viewProjects": "View projects"
+  }
+}

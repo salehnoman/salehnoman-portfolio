@@ -1,15 +1,14 @@
 import Image from "next/image";
-import { site } from "@/data/site";
+import { getContent, resumeFor } from "@/lib/content";
+import { getDict } from "@/lib/dictionary";
+import type { Locale } from "@/lib/i18n";
 import Icon from "./Icon";
 import InteractiveNeuralVortex from "./ui/interactive-neural-vortex-background";
 
-const stats = [
-  { value: "5.0/5.0", label: "GPA · Red Diploma" },
-  { value: "100%", label: "Fortune-500 ATS detection" },
-  { value: "8+", label: "Shipped projects" },
-];
+export default function Hero({ locale }: { locale: Locale }) {
+  const { site } = getContent(locale);
+  const t = getDict(locale);
 
-export default function Hero() {
   return (
     <section className="hero-band relative overflow-hidden">
       {/* interactive WebGL background — deep dark-blue on light theme, bright on dark */}
@@ -40,7 +39,7 @@ export default function Hero() {
               <span className="absolute inline-flex size-2 animate-ping rounded-full bg-[var(--accent)] opacity-70" />
               <span className="relative inline-flex size-2 rounded-full bg-[var(--accent)]" />
             </span>
-            Open to Data Science, ML &amp; Automation roles — Moscow &amp; remote
+            {t.hero.badge}
           </p>
 
           <h1
@@ -83,14 +82,14 @@ export default function Hero() {
               href="#projects"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[var(--accent)]/25 transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-strong)] sm:text-base"
             >
-              View Projects <Icon name="arrow-right" size={18} />
+              {t.hero.viewProjects} <Icon name="arrow-right" size={18} className="rtl:-scale-x-100" />
             </a>
             <a
-              href={site.resume.en}
+              href={resumeFor(locale)}
               download
               className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--pill-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--navy)] backdrop-blur transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] sm:text-base"
             >
-              <Icon name="download" size={18} /> Download Résumé
+              <Icon name="download" size={18} /> {t.hero.downloadResume}
             </a>
           </div>
 
@@ -100,13 +99,13 @@ export default function Hero() {
             style={{ "--reveal-delay": "320ms" }}
           >
             <a href={`mailto:${site.email}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-strong)]">
-              <Icon name="mail" size={17} /> Email
+              <Icon name="mail" size={17} /> {t.hero.email}
             </a>
             <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-strong)]">
-              <Icon name="linkedin" size={17} /> LinkedIn
+              <Icon name="linkedin" size={17} /> {t.hero.linkedin}
             </a>
             <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-strong)]">
-              <Icon name="github" size={17} /> GitHub
+              <Icon name="github" size={17} /> {t.hero.github}
             </a>
             <span className="inline-flex items-center gap-1.5">
               <Icon name="map-pin" size={17} /> {site.location}
@@ -127,15 +126,15 @@ export default function Hero() {
               (~600×600). No code change needed.
             */}
             <div className="relative size-44 overflow-hidden rounded-full border-4 border-[var(--page)] shadow-2xl ring-1 ring-[var(--hairline)] sm:size-52 lg:size-56">
-              <Image src={site.headshot} alt={`${site.name} — headshot`} fill sizes="224px" priority className="object-cover" />
+              <Image src={site.headshot} alt={`${site.name} — ${t.hero.headshotAlt}`} fill sizes="224px" priority className="object-cover" />
             </div>
-            <span className="absolute bottom-2 right-2 grid size-11 place-items-center rounded-full border-4 border-[var(--page)] bg-gradient-to-br from-[var(--bar-start)] to-[var(--accent-strong)] text-xs font-extrabold text-white shadow-md">
+            <span className="absolute bottom-2 end-2 grid size-11 place-items-center rounded-full border-4 border-[var(--page)] bg-gradient-to-br from-[var(--bar-start)] to-[var(--accent-strong)] text-xs font-extrabold text-white shadow-md">
               {site.monogram}
             </span>
           </div>
 
           <dl className="mt-8 grid w-full max-w-sm grid-cols-3 gap-3">
-            {stats.map((s) => (
+            {t.hero.stats.map((s) => (
               <div key={s.label} className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-3 text-center backdrop-blur" style={{ boxShadow: "var(--shadow)" }}>
                 <dt className="text-lg font-extrabold text-[var(--navy)]">{s.value}</dt>
                 <dd className="mt-0.5 text-[11px] leading-tight text-[var(--muted)]">{s.label}</dd>
@@ -145,9 +144,7 @@ export default function Hero() {
 
           <div className="mt-4 flex w-full max-w-sm items-center gap-2 rounded-xl border border-[var(--hairline)] bg-[var(--card)] px-3 py-2.5 backdrop-blur" style={{ boxShadow: "var(--shadow)" }}>
             <Icon name="sparkles" size={18} className="shrink-0 text-[var(--accent)]" />
-            <p className="text-xs font-medium text-[var(--ink)]">
-              Builds production tools fast with AI coding assistants (Claude / GPT SDKs)
-            </p>
+            <p className="text-xs font-medium text-[var(--ink)]">{t.hero.aiNote}</p>
           </div>
         </div>
       </div>

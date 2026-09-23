@@ -1,16 +1,21 @@
-import { experience } from "@/data/experience";
+import { getContent } from "@/lib/content";
+import { getDict } from "@/lib/dictionary";
+import type { Locale } from "@/lib/i18n";
 import Section from "./Section";
 import Icon from "./Icon";
 
-export default function Experience() {
+export default function Experience({ locale }: { locale: Locale }) {
+  const { experience } = getContent(locale);
+  const t = getDict(locale);
+
   return (
-    <Section id="experience" eyebrow="Experience" title="Six years across data, automation and IT" icon="briefcase">
-      <ol className="relative ml-1">
-        <span className="absolute left-[7px] top-2 bottom-2 w-px bg-[var(--hairline)]" aria-hidden="true" />
+    <Section id="experience" eyebrow={t.experience.eyebrow} title={t.experience.title} icon="briefcase">
+      <ol className="relative ms-1">
+        <span className="absolute start-[7px] top-2 bottom-2 w-px bg-[var(--hairline)]" aria-hidden="true" />
         {experience.map((job, i) => (
-          <li key={i} className="relative pl-8 pb-10 last:pb-0" data-reveal style={{ "--reveal-delay": `${i * 70}ms` }}>
+          <li key={i} className="relative ps-8 pb-10 last:pb-0" data-reveal style={{ "--reveal-delay": `${i * 70}ms` }}>
             <span
-              className={`absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full ring-4 ring-[var(--page)] ${
+              className={`absolute start-0 top-1.5 grid size-[15px] place-items-center rounded-full ring-4 ring-[var(--page)] ${
                 job.current ? "bg-[var(--accent)]" : "bg-[var(--bar-start)]"
               }`}
               aria-hidden="true"
@@ -30,7 +35,7 @@ export default function Experience() {
               </span>
               {job.current && (
                 <span className="rounded-full bg-[var(--accent)]/12 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-strong)] ring-1 ring-inset ring-[var(--accent)]/30">
-                  Current
+                  {t.experience.current}
                 </span>
               )}
             </p>
@@ -38,7 +43,7 @@ export default function Experience() {
             <ul className="mt-3 space-y-2">
               {job.bullets.map((b, j) => (
                 <li key={j} className="flex gap-2.5 text-sm leading-relaxed text-[var(--ink)]">
-                  <Icon name="arrow-right" size={15} className="mt-1 shrink-0 text-[var(--accent)]" />
+                  <Icon name="arrow-right" size={15} className="mt-1 shrink-0 text-[var(--accent)] rtl:-scale-x-100" />
                   <span>{b}</span>
                 </li>
               ))}

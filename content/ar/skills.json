@@ -1,0 +1,43 @@
+{
+  "topStrengths": [
+    { "label": "Python والبيانات (pandas وscikit-learn)" },
+    { "label": "استخلاص بيانات الويب (Playwright وSelenium)" },
+    { "label": "التطوير بمساعدة الذكاء الاصطناعي (Claude / GPT SDK)" },
+    { "label": "ETL وهندسة البيانات" },
+    { "label": "التعلّم الآلي (CatBoost / XGBoost)" },
+    { "label": "الأتمتة (RTILA وn8n)" },
+    { "label": "التطوير المتكامل (Flask / FastAPI / React)" },
+    { "label": "SQL وقواعد البيانات" }
+  ],
+  "skillGroups": [
+    { "name": "البرمجة" },
+    {
+      "name": "البيانات والتعلّم الآلي",
+      "items": ["pandas", "NumPy", "scikit-learn", "XGBoost", "CatBoost", "LightGBM", "SHAP", "هندسة السمات", "التحقق المتقاطع", "F1 / precision / recall"]
+    },
+    {
+      "name": "الذكاء الاصطناعي والنماذج اللغوية",
+      "items": ["التطوير بمساعدة الذكاء الاصطناعي (Claude وGPT SDK)", "أدوات وكيلة", "هندسة التوجيهات", "مسارات على نمط RAG"]
+    },
+    {
+      "name": "الاستخلاص والأتمتة",
+      "items": ["Playwright", "Selenium", "Scrapling", "BeautifulSoup", "RTILA Studio", "تجاوز أنظمة مكافحة الروبوتات", "الترقيم", "n8n"]
+    },
+    { "name": "الويب والتطوير المتكامل" },
+    {
+      "name": "هندسة البيانات",
+      "items": ["ETL", "التوحيد القياسي", "إزالة التكرار", "بوابات التحقق", "تتبّع حداثة البيانات", "Directus API", "Google Sheets API"]
+    },
+    { "name": "قواعد البيانات" },
+    {
+      "name": "الأدوات وتقنية المعلومات",
+      "items": ["Git", "pytest", "GitHub Actions CI/CD", "PyInstaller", "Jupyter", "إدارة الأنظمة", "النشر", "التوثيق"]
+    }
+  ],
+  "languages": [
+    { "name": "العربية", "level": "اللغة الأم" },
+    { "name": "الإنجليزية", "level": "بطلاقة · C1" },
+    { "name": "الروسية", "level": "متوسط · B1" },
+    { "name": "اليابانية", "level": "مبتدئ · A1" }
+  ]
+}

@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { topStrengths, skillGroups, languages } from "@/data/skills";
 import Icon from "./Icon";
 
-function SkillBars() {
+type Strength = { label: string; value: number };
+type Group = { name: string; icon: string; items: readonly string[] };
+type Language = { name: string; level: string; dots: number };
+
+function SkillBars({ strengths }: { strengths: readonly Strength[] }) {
   const ref = useRef<HTMLUListElement>(null);
   const [run, setRun] = useState(false);
 
@@ -31,7 +34,7 @@ function SkillBars() {
 
   return (
     <ul ref={ref} className="space-y-4">
-      {topStrengths.map((s, i) => (
+      {strengths.map((s, i) => (
         <li key={s.label}>
           <div className="mb-1.5 flex items-baseline justify-between gap-3">
             <span className="text-sm font-medium text-[var(--ink)]">{s.label}</span>
@@ -54,30 +57,40 @@ function SkillBars() {
   );
 }
 
-export default function Skills() {
+export default function Skills({
+  t,
+  topStrengths,
+  skillGroups,
+  languages,
+}: {
+  t: { eyebrow: string; title: string; topStrengths: string; toolbox: string; languages: string };
+  topStrengths: readonly Strength[];
+  skillGroups: readonly Group[];
+  languages: readonly Language[];
+}) {
   return (
     <section id="skills" className="scroll-mt-24 py-16 sm:py-20 lg:py-24" style={{ backgroundColor: "var(--header-tint)" }}>
       <div className="mx-auto w-full max-w-[1140px] px-5 sm:px-6 lg:px-8">
         <header className="mb-10 sm:mb-12" data-reveal>
           <p className="section-title flex items-center gap-2 text-xs sm:text-sm">
             <Icon name="chart" size={16} className="text-[var(--accent)]" />
-            <span>Skills</span>
+            <span>{t.eyebrow}</span>
           </p>
           <h2 className="mt-2 max-w-3xl text-2xl font-extrabold tracking-tight text-[var(--navy)] sm:text-3xl lg:text-4xl">
-            A full-stack data toolkit — from scraper to model to UI
+            {t.title}
           </h2>
           <span className="mt-3 block h-0.5 w-12 rounded-full bg-[var(--accent)]" />
         </header>
 
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <div data-reveal>
-            <h3 className="mb-5 text-sm font-bold uppercase tracking-wide text-[var(--navy)]">Top strengths</h3>
-            <SkillBars />
+            <h3 className="mb-5 text-sm font-bold uppercase tracking-wide text-[var(--navy)]">{t.topStrengths}</h3>
+            <SkillBars strengths={topStrengths} />
           </div>
 
           <div className="space-y-8">
             <div data-reveal style={{ "--reveal-delay": "100ms" }}>
-              <h3 className="mb-5 text-sm font-bold uppercase tracking-wide text-[var(--navy)]">Toolbox</h3>
+              <h3 className="mb-5 text-sm font-bold uppercase tracking-wide text-[var(--navy)]">{t.toolbox}</h3>
               <div className="space-y-5">
                 {skillGroups.map((g) => (
                   <div key={g.name}>
@@ -102,7 +115,7 @@ export default function Skills() {
 
             <div data-reveal style={{ "--reveal-delay": "160ms" }}>
               <h3 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[var(--navy)]">
-                <Icon name="languages" size={16} className="text-[var(--accent)]" /> Languages
+                <Icon name="languages" size={16} className="text-[var(--accent)]" /> {t.languages}
               </h3>
               <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
                 {languages.map((l) => (

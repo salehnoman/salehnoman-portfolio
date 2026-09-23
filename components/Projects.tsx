@@ -1,27 +1,31 @@
-import { projectsByOrder } from "@/data/projects";
-import { moreProjects } from "@/data/more-projects";
+import { getContent } from "@/lib/content";
+import { getDict, fill } from "@/lib/dictionary";
+import type { Locale } from "@/lib/i18n";
 import Section from "./Section";
 import ProjectCard from "./ProjectCard";
 import Icon from "./Icon";
 
-export default function Projects() {
+export default function Projects({ locale }: { locale: Locale }) {
+  const { projects, moreProjects } = getContent(locale);
+  const t = getDict(locale);
+
   return (
     <Section
       id="projects"
-      eyebrow="Projects"
-      title="Selected work — shipped end-to-end"
+      eyebrow={t.projects.eyebrow}
+      title={t.projects.title}
       icon="layers"
-      intro="Machine learning, resilient web scraping, ETL, automation and full-stack apps — including commercial, licensed products. Click any card for the full case study."
+      intro={t.projects.intro}
       tint
     >
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projectsByOrder.map((p, i) => (
-          <ProjectCard key={p.slug} project={p} index={i} />
+        {projects.map((p, i) => (
+          <ProjectCard key={p.slug} project={p} index={i} locale={locale} />
         ))}
       </div>
 
       <div className="mt-12" data-reveal>
-        <h3 className="mb-5 text-sm font-bold uppercase tracking-wide text-[var(--navy)]">More builds</h3>
+        <h3 className="mb-5 text-sm font-bold uppercase tracking-wide text-[var(--navy)]">{t.projects.moreBuilds}</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {moreProjects.map((m) => (
             <div key={m.title} className="flex h-full flex-col rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-5">
@@ -33,7 +37,7 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 text-[var(--muted)] transition-colors hover:text-[var(--accent-strong)]"
-                    aria-label={`${m.title} on GitHub`}
+                    aria-label={fill(t.projects.onGithub, { title: m.title })}
                   >
                     <Icon name="github" size={17} />
                   </a>

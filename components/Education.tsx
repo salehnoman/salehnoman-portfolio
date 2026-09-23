@@ -1,17 +1,22 @@
-import { education, certifications, honors } from "@/data/education";
+import { getContent } from "@/lib/content";
+import { getDict } from "@/lib/dictionary";
+import type { Locale } from "@/lib/i18n";
 import Section from "./Section";
 import Icon from "./Icon";
 
-export default function Education() {
+export default function Education({ locale }: { locale: Locale }) {
+  const { education: data } = getContent(locale);
+  const t = getDict(locale);
+
   return (
-    <Section id="education" eyebrow="Education & Certifications" title="Formal training in data science, IT and languages" icon="graduation-cap">
+    <Section id="education" eyebrow={t.education.eyebrow} title={t.education.title} icon="graduation-cap">
       <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         <div data-reveal>
           <h3 className="mb-5 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[var(--navy)]">
-            <Icon name="graduation-cap" size={16} className="text-[var(--accent)]" /> Education
+            <Icon name="graduation-cap" size={16} className="text-[var(--accent)]" /> {t.education.education}
           </h3>
           <ul className="space-y-4">
-            {education.map((e) => (
+            {data.education.map((e) => (
               <li
                 key={e.degree}
                 className={`rounded-2xl border bg-[var(--card)] p-5 ${
@@ -30,10 +35,10 @@ export default function Education() {
 
           <div className="mt-6 rounded-2xl border border-[var(--hairline)] bg-[var(--header-tint)] p-5">
             <h3 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[var(--navy)]">
-              <Icon name="award" size={16} className="text-[var(--accent)]" /> Honors
+              <Icon name="award" size={16} className="text-[var(--accent)]" /> {t.education.honors}
             </h3>
             <ul className="space-y-2">
-              {honors.map((h) => (
+              {data.honors.map((h) => (
                 <li key={h} className="flex gap-2 text-sm text-[var(--ink)]">
                   <Icon name="check" size={16} className="mt-0.5 shrink-0 text-[var(--accent)]" />
                   {h}
@@ -45,10 +50,10 @@ export default function Education() {
 
         <div data-reveal style={{ "--reveal-delay": "120ms" }}>
           <h3 className="mb-5 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[var(--navy)]">
-            <Icon name="award" size={16} className="text-[var(--accent)]" /> Certifications
+            <Icon name="award" size={16} className="text-[var(--accent)]" /> {t.education.certifications}
           </h3>
           <ul className="space-y-2.5">
-            {certifications.map((c) => (
+            {data.certifications.map((c) => (
               <li key={c.name} className="flex items-start gap-3 rounded-xl border border-[var(--hairline)] bg-[var(--card)] px-4 py-3">
                 <Icon name="check" size={16} className="mt-0.5 shrink-0 text-[var(--accent)]" />
                 <div className="flex flex-1 flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">

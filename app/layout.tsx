@@ -13,34 +13,6 @@ export const metadata: Metadata = {
   description: site.description,
   authors: [{ name: site.name }],
   creator: site.name,
-  keywords: [
-    "Saleh Noman",
-    "Data Scientist",
-    "Data Engineer",
-    "Machine Learning",
-    "Web Scraping",
-    "ETL",
-    "Python",
-    "AI-assisted development",
-    "Moscow",
-    "portfolio",
-  ],
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    title: `${site.name} — ${site.role}`,
-    description: site.description,
-    url: "/",
-    images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: `${site.name} — ${site.role}` }],
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
-    description: site.description,
-    images: ["/og-image.png?v=4"],
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -58,12 +30,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const themeScript = `(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+/**
+ * Runs before the page paints: restores the saved theme and mirrors the URL's
+ * locale onto <html lang/dir>. Each page also sets lang/dir on its own wrapper,
+ * so direction is correct even with JavaScript disabled.
+ */
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}try{var s=location.pathname.split('/')[1];var l=(s==='ru'||s==='ar')?s:'en';d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';}catch(e){}})();`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
+  alternateName: ["Салех Номан", "صالح نعمان"],
   jobTitle: "Data Scientist · Data & Automation Engineer",
   description: site.description,
   email: `mailto:${site.email}`,
@@ -78,10 +56,9 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <a href="#main" className="skip-link">Skip to content</a>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         {children}
         <Reveal />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />

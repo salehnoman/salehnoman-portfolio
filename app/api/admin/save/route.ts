@@ -2,12 +2,21 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { verifySession, SESSION_COOKIE } from "@/lib/adminAuth";
 import { saveContentFiles } from "@/lib/github";
+import { prefixedLocales } from "@/lib/i18n";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Only these content files may be written.
-const ALLOWED = new Set(["site", "about", "skills", "experience", "education", "projects", "more-projects", "services", "testimonials"]);
+const SECTIONS = ["site", "about", "skills", "experience", "education", "projects", "more-projects", "services", "testimonials"];
+
+/**
+ * Only these content files may be written: the English sources plus the
+ * per-locale translation overlays (e.g. "ru/about" → content/ru/about.json).
+ */
+const ALLOWED = new Set([
+  ...SECTIONS,
+  ...prefixedLocales.flatMap((locale) => SECTIONS.map((s) => `${locale}/${s}`)),
+]);
 
 export async function POST(req: Request) {
   const jar = await cookies();

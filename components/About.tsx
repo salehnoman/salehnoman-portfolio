@@ -1,11 +1,15 @@
-import { about, highlights } from "@/data/about";
-import { site } from "@/data/site";
+import { getContent } from "@/lib/content";
+import { getDict } from "@/lib/dictionary";
+import type { Locale } from "@/lib/i18n";
 import Section from "./Section";
 import Icon from "./Icon";
 
-export default function About() {
+export default function About({ locale }: { locale: Locale }) {
+  const { about, site } = getContent(locale);
+  const t = getDict(locale);
+
   return (
-    <Section id="about" eyebrow="About" title="Turning messy web data into models and products" icon="quote">
+    <Section id="about" eyebrow={t.about.eyebrow} title={t.about.title} icon="quote">
       <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
         <div data-reveal>
           <div className="space-y-4 text-base leading-relaxed text-[var(--ink)] sm:text-lg">
@@ -27,7 +31,7 @@ export default function About() {
         </div>
 
         <div className="grid grid-cols-2 gap-4" data-reveal style={{ "--reveal-delay": "120ms" }}>
-          {highlights.map((h) => (
+          {about.highlights.map((h) => (
             <div
               key={h.label}
               className="rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-5 transition-transform hover:-translate-y-1"

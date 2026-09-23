@@ -6,7 +6,15 @@ import SmartImage from "./SmartImage";
 import Icon from "./Icon";
 import { assetSrc } from "@/lib/asset";
 
-export default function Gallery({ slug, items }: { slug: string; items: GalleryItem[] }) {
+export default function Gallery({
+  slug,
+  items,
+  labels,
+}: {
+  slug: string;
+  items: GalleryItem[];
+  labels: { enlarge: string; closePreview: string; imagePreview: string };
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const srcOf = (file: string) => assetSrc(slug, file);
 
@@ -36,7 +44,7 @@ export default function Gallery({ slug, items }: { slug: string; items: GalleryI
               type="button"
               onClick={() => setOpenIndex(i)}
               className="relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden bg-[var(--header-tint)]"
-              aria-label={`Enlarge: ${it.alt}`}
+              aria-label={`${labels.enlarge}: ${it.alt}`}
             >
               <SmartImage src={srcOf(it.file)} alt={it.alt} fit="contain" priority={i < 2} sizes="(max-width: 768px) 100vw, 45vw" className="transition-transform duration-500 group-hover:scale-[1.02]" />
             </button>
@@ -50,7 +58,7 @@ export default function Gallery({ slug, items }: { slug: string; items: GalleryI
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
-          aria-label="Image preview"
+          aria-label={labels.imagePreview}
           onClick={close}
         >
           <div className="relative max-h-[92vh] max-w-[92vw]" onClick={(e) => e.stopPropagation()}>
@@ -62,8 +70,8 @@ export default function Gallery({ slug, items }: { slug: string; items: GalleryI
             <button
               type="button"
               onClick={close}
-              className="absolute -right-3 -top-3 grid size-9 place-items-center rounded-full bg-white text-[var(--navy)] shadow-lg"
-              aria-label="Close preview"
+              className="absolute -end-3 -top-3 grid size-9 place-items-center rounded-full bg-white text-[var(--navy)] shadow-lg"
+              aria-label={labels.closePreview}
             >
               <Icon name="x" size={20} />
             </button>
